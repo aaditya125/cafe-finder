@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Daily Grind — Find your next favorite café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sidebar" aria-label="Cafe finder">
+        <header class="brand">
+          <a class="brand-mark" href="#" aria-label="Daily Grind home">dg<span>.</span></a>
+          <div class="brand-copy">
+            <p class="eyebrow">YOUR LOCAL GUIDE</p>
+            <h1>Daily Grind</h1>
+          </div>
+          <span class="live-pill"><span></span> LIVE</span>
+        </header>
+
+        <section class="intro">
+          <p class="eyebrow">A GOOD DAY STARTS HERE</p>
+          <h2>Find your<br />kind of <em>coffee.</em></h2>
+          <p class="intro-copy">Independent spots, neighborhood favorites, and your next perfect cup.</p>
+        </section>
+
+        <form class="search-form" id="search-form">
+          <label for="location-input">WHERE ARE YOU?</label>
+          <div class="location-field">
+            <span class="pin-icon" aria-hidden="true">⌖</span>
+            <input id="location-input" type="search" placeholder="Enter a city or neighborhood" autocomplete="off" />
+            <button class="locate-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my current location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path></svg>
+            </button>
+          </div>
+          <button class="search-button" type="submit">
+            <span>Find cafés</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </button>
+        </form>
+
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">THE NEIGHBORHOOD</p>
+            <h2 id="results-title">Cafés near you</h2>
+          </div>
+          <label class="radius-control" for="radius-select">
+            <span class="sr-only">Search radius</span>
+            <select id="radius-select">
+              <option value="1500">1.5 km</option>
+              <option value="3000" selected>3 km</option>
+              <option value="5000">5 km</option>
+              <option value="10000">10 km</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filters" aria-label="Filter cafes">
+          <button class="filter-chip active" type="button" data-filter="all">All cafés</button>
+          <button class="filter-chip" type="button" data-filter="open">Open now</button>
+          <button class="filter-chip" type="button" data-filter="top">Top rated</button>
+        </div>
+
+        <p class="status-message" id="status-message" role="status">Getting the neighborhood ready…</p>
+        <div class="cafe-list" id="cafe-list" aria-live="polite"></div>
+        <footer class="sidebar-footer">
+          <span>Good coffee is closer than you think.</span>
+          <span class="google-attribution">Powered by Google Maps</span>
+        </footer>
+      </section>
+
+      <section class="map-panel" aria-label="Cafe map">
+        <div id="map" role="application" aria-label="Map showing nearby cafes"></div>
+        <div class="map-label"><span class="map-label-dot"></span><span id="map-label-text">Your neighborhood</span></div>
+        <div class="map-hint">
+          <span class="hint-icon">↗</span>
+          <span>Pick a pin to explore</span>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&loading=async&callback=initCafeFinder&v=weekly"
+    ></script>
+  </body>
+</html>

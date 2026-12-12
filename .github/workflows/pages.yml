@@ -1,0 +1,66 @@
+name: Deploy cafe finder to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import shutil
+
+          key = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+          if not key:
+              raise SystemExit(
+                  "Add the GOOGLE_MAPS_API_KEY repository secret before deploying."
+              )
+
+          source = pathlib.Path(".")
+          output = pathlib.Path("dist")
+          output.mkdir()
+          for name in ("index.html", "app.js", "styles.css"):
+              shutil.copy2(source / name, output / name)
+
+          html_path = output / "index.html"
+          html = html_path.read_text()
+          placeholder = "YOUR_GOOGLE_MAPS_API_KEY"
+          if placeholder not in html:
+              raise SystemExit("The Google Maps API key placeholder is missing.")
+          html_path.write_text(html.replace(placeholder, key))
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
