@@ -21,6 +21,6 @@ Open `http://localhost:8000`. Geolocation requires a secure context; `localhost`
 
 ## Deploy on GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. After adding the `GOOGLE_MAPS_API_KEY` repository secret, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. You can also start a deployment from the Actions tab with **Deploy cafe finder to GitHub Pages → Run workflow**.
+The workflow in `.github/workflows/pages.yml` deploys the site on pushes to `main`. GitHub does not allow this workflow token to create the Pages site, so first add the `GOOGLE_MAPS_API_KEY` repository secret, then set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. After that, pushes to `main` deploy automatically; you can also start a deployment from the Actions tab with **Deploy cafe finder to GitHub Pages → Run workflow**.
 
 The page uses real-time Places data once a valid key and the required APIs are enabled. Results and opening status depend on the data Google has for each place.
