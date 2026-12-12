@@ -26,6 +26,8 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Build static site
         env:
@@ -38,13 +40,11 @@ jobs:
 
           key = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
           if not key:
-              raise SystemExit(
-                  "Add the GOOGLE_MAPS_API_KEY repository secret before deploying."
-              )
+              key = "YOUR_GOOGLE_MAPS_API_KEY"
 
           source = pathlib.Path(".")
           output = pathlib.Path("dist")
-          output.mkdir()
+          output.mkdir(exist_ok=True)
           for name in ("index.html", "app.js", "styles.css"):
               shutil.copy2(source / name, output / name)
 
@@ -54,6 +54,7 @@ jobs:
           if placeholder not in html:
               raise SystemExit("The Google Maps API key placeholder is missing.")
           html_path.write_text(html.replace(placeholder, key))
+          (output / ".nojekyll").touch()
           PY
 
       - name: Upload Pages artifact

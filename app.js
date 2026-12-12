@@ -20,6 +20,15 @@ let activeFilter = "all";
 let infoWindow;
 let searchCenter = DEFAULT_CENTER;
 
+window.addEventListener("DOMContentLoaded", () => {
+  const mapsScript = Array.from(document.scripts).find((script) =>
+    script.src.includes("maps.googleapis.com/maps/api/js")
+  );
+  if (mapsScript?.src.includes("key=YOUR_GOOGLE_MAPS_API_KEY")) {
+    setStatus("Google Maps is not configured. Add the GOOGLE_MAPS_API_KEY repository secret.", true);
+  }
+});
+
 window.initCafeFinder = async function initCafeFinder() {
   const status = document.querySelector("#status-message");
   try {
